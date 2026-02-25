@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Imran 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    position: relative;
+    top: 30%;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #fff;
+    color: #2a5298;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffcc00;
+}
+
+#wish {
+    display: none;
+    margin-top: 20px;
+    font-size: 25px;
+    animation: fadeIn 2s ease forwards;
+}
+
+.name {
+    font-size: 60px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    display: none;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff0080; }
+    to { text-shadow: 0 0 20px #ffcc00, 0 0 40px #ff0000; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    font-size: 30px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {bottom: -100px;}
+    100% {bottom: 110%;}
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <button onclick="startParty()">Click Here 🎁</button>
+    <div class="name" id="name">IMRAN</div>
+    <div id="wish">🎉 Happy Birthday Imran 🎂<br>
+    May Allah bless you with success & happiness always ❤️</div>
+</div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+function startParty() {
+    document.getElementById("wish").style.display = "block";
+    document.getElementById("name").style.display = "block";
+    document.getElementById("music").play();
+
+    for (let i = 0; i < 15; i++) {
+        let balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.innerHTML = "🎈";
+        balloon.style.left = Math.random() * 100 + "%";
+        balloon.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(balloon);
+    }
+}
+
+/* Simple Fireworks */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+    for (let i = 0; i < 100; i++) {
+        particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            speed: Math.random() * 5,
+            angle: Math.random() * 2 * Math.PI,
+            radius: 2
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "yellow";
+        ctx.fill();
+    });
+    requestAnimationFrame(animate);
+}
+
+createFirework();
+animate();
+</script>
+
+</body>
+</html>
